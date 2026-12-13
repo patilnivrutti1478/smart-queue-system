@@ -1,0 +1,78 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white fw-bold fs-5">Create User Account (Hospital + Mobile OTP + Password)</div>
+      <div class="card-body">
+
+        {% if demo_otp %}
+          <div class="alert alert-warning">
+            <strong>Demo OTP:</strong> <code>{{ demo_otp }}</code> (लोकल टेस्टिंगसाठी हा OTP खालील बॉक्समध्ये टाका)
+          </div>
+        {% endif %}
+
+        <!-- Step 1: Hospital/Center Name & Mobile OTP -->
+        <form action="/register" method="POST" class="mb-4">
+          <input type="hidden" name="action" value="send_otp">
+          <div class="mb-3">
+            <label class="form-label">User Name (Hospital / Clinic / Center Name)</label>
+            <input type="text" name="org_name" value="{{ org_name }}" class="form-control" placeholder="e.g., Sanjeevani Hospital Jalgaon" {% if otp_sent %}readonly{% endif %} required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Mobile Number (User ID — 10 digits)</label>
+            <input type="text" name="mobile" value="{{ mobile }}" class="form-control" maxlength="10" placeholder="98XXXXXXXX" {% if otp_sent %}readonly{% endif %} required>
+          </div>
+          {% if not otp_sent %}
+            <button type="submit" class="btn btn-outline-primary w-100 fw-bold">Send OTP</button>
+          {% endif %}
+        </form>
+
+        <!-- Step 2: Verify OTP -->
+        {% if otp_sent and not otp_verified %}
+          <form action="/register" method="POST" class="mb-4 border-top pt-3">
+            <input type="hidden" name="action" value="verify_otp">
+            <input type="hidden" name="mobile" value="{{ mobile }}">
+            <div class="mb-3">
+              <label class="form-label">Enter 6-digit OTP</label>
+              <input type="text" name="otp" class="form-control" maxlength="6" placeholder="123456" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100 fw-bold">Verify OTP</button>
+          </form>
+        {% endif %}
+
+        <!-- Step 3: Set Password & Create Account -->
+        {% if otp_verified %}
+          <form action="/register" method="POST" class="border-top pt-3">
+            <input type="hidden" name="action" value="create_account">
+            <input type="hidden" name="mobile" value="{{ mobile }}">
+            <input type="hidden" name="org_name" value="{{ org_name }}">
+            <div class="mb-3">
+              <label class="form-label">Set Password (min 4 chars)</label>
+              <input type="password" name="password" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" name="confirm_password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100 fw-bold">Create Account &amp; Go to Login</button>
+          </form>
+        {% endif %}
+
+        {% if otp_sent %}
+          <form action="/register" method="POST" class="mt-2">
+            <input type="hidden" name="action" value="reset_reg">
+            <button type="submit" class="btn btn-sm btn-link text-secondary w-100">Change Hospital Name / Mobile Number</button>
+          </form>
+        {% endif %}
+
+        <hr>
+        <div class="text-center">
+          <span class="text-muted small">आधीच अकाउंट आहे?</span>
+          <a href="/login" class="fw-bold text-decoration-none">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

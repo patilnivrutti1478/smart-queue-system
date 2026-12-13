@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-white fw-bold fs-5">Operator Login</div>
+      <div class="card-body">
+        <form action="/login" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" name="mobile" value="{{ mobile }}" class="form-control" maxlength="10" placeholder="10-digit mobile number" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 fw-bold">Login</button>
+        </form>
+        <hr>
+        <div class="text-center">
+          <span class="text-muted small">नवीन युझर तयार करायचा आहे?</span>
+          <a href="/register" class="fw-bold text-decoration-none">Create Account (Mobile + OTP)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

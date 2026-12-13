@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block head %}
+<meta http-equiv="refresh" content="5">
+{% endblock %}
+{% block content %}
+<div class="text-center p-5 mb-4 bg-dark text-white rounded-3 shadow">
+  <h6 class="text-uppercase text-warning mb-2">{{ org_name }}</h6>
+  <h5 class="text-uppercase text-info">Now Serving</h5>
+  <h1 class="display-1 fw-bold">{{ current.token_id if current else "---" }}</h1>
+  <p class="fs-4 mb-0">{{ current.name ~ " — " ~ current.service_type if current else "Waiting for next patient" }}</p>
+</div>
+
+<div class="card shadow-sm border-0">
+  <div class="card-header bg-white fw-bold d-flex justify-content-between">
+    <span>Up Next</span>
+    <span>Avg Service Time: {{ stats.avg_service_mins }} mins</span>
+  </div>
+  <ul class="list-group list-group-flush">
+    {% for item in queue[:6] %}
+    <li class="list-group-item d-flex justify-content-between align-items-center fs-5">
+      <span><strong>{{ item.token_id }}</strong> — {{ item.name }} <small class="text-muted">({{ item.service_type }})</small></span>
+      <span class="badge bg-primary rounded-pill">~{{ item.est_wait_mins }} min wait</span>
+    </li>
+    {% else %}
+    <li class="list-group-item text-center text-muted py-4">Queue is empty.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}
